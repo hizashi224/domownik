@@ -85,5 +85,13 @@ Wszystko zapisujemy tutaj, żeby boty (Michał, Sebastian, Szef sztabu) same si�
 - publish_phase3.py: meta v=19. Shopify: shopify/products.csv – Variant Price = promo, Variant Compare At Price = regularna dla 103 SKU (build_shopify.py czyta promo.json tylko dopóki promocja trwa).
 - Testy: test_phase3.py i test_phase3_features.py (Chromium, google-chrome) – 0 FAIL; część WebKit nie startuje na tym boxie (brak bibliotek systemowych libevent/libavif/…, brak roota; box był wymieniony – doinstalowano playwright chromium). fix/v19/test_bw.py: 23/23 OK (103 produkty, ceny, koszyk, filtr, omnibus, po końcu/przed startem/wygaśnięcie na żywo przy zegarze 1.12 23:59:50). fix/v19/ui_check.py: 0 błędów JS, 0 4xx/5xx.
 - Publikacja: push hizashi224/domownik commit 34d927b (index.html, sw.js, promo.json, catalog/, catalog.json; bez APK). Live (Pages built): sw pwa-v19, meta v=19 n=5676, promo.json 200, 103/103 zdjęć promo 200. Zrzuty: fix/v19/shots/live_home_top.png, live_home_bw.png, live_list_bw.png, live_produkt_91.png, live_produkt_91_full.png.
-- Do zrobienia po 1.12: strona sama przywraca ceny; w razie potrzeby przebudować shopify/products.csv (lub fix/v19/products_v18.csv).
+- Do zrobienia po 1.12: ~~strona sama przywraca ceny; w razie potrzeby przebudować shopify/products.csv~~ ZROBIONE wcześniej, 30.11 (prośba Gracjana: skasować Black Week).
 
+
+## v20 – zdjęcie Black Week (30.11.2026, Michał; prośba Gracjana 30.11: „skasuj ten black week na stronie”)
+- `promo.json`: koniec promocji ustawiony na 2026-11-30T18:05:00+01:00 (zamiast 2026-12-01T23:59:59+01:00). 103 pozycje i ceny regularne zostają w pliku jako historia, ale frontend ich nie nakłada po dacie końca (bwApply / BWon = false). Baner #bwBar, sekcja #bwHome, plakietki, filtr #lBw i link w menu są ukryte; trasa `#/black-week` przekierowuje na stronę główną.
+- catalog_internal.json bez zmian (ceny 103 produktów i tak były regularne; promo było tylko w promo.json + UI). publish_phase3.py: meta v=20, przebudowa catalog/ (search.json identyczny, meta v=20, n=5676, 5323 ze zdjęciem).
+- sw.js: CACHE `domownik-pwa-v20`. promo.json nadal network-first.
+- shopify/products.csv przebudowany skryptem build_shopify.py — ceny regularne, 0× Variant Compare At Price, plik identyczny z fix/v19/products_v18.csv (5676 wierszy, 5323 ze zdjęciem).
+- Istniejące promocje id 6/19/32/48 (applyPromos) bez zmian.
+- Kopia promo.json z v19: fix/v20/promo_v19.json. Zrzut live: fix/v20/shots/live_home_top.png.
