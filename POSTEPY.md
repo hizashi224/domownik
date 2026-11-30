@@ -1,7 +1,7 @@
 # Domownik – postępy (stan na 30.11.2026, 18:10 Warszawa)
 
 ## Online
-- **Sklep (główny): https://hizashi224.github.io/domownik/** – **v20** (5676 produktów, 5323 ze zdjęciem, 353 z pustym oknem, cache `domownik-pwa-v20`; Black Week zdjęty 30.11 na prośbę Gracjana, ceny regularne). Wypchnięte 30.11 (Europe/Warsaw) przez Michała, commit 58c27e9.
+- **Sklep (główny): https://hizashi224.github.io/domownik/** – **v20** (5676 produktów, 5323 ze zdjęciem, 353 z pustym oknem, cache `domownik-pwa-v20`; Black Week zdjęty 30.11 na prośbę Gracjana, ceny regularne). Wypchnięte 30.11 (Europe/Warsaw) przez Michała, commit 757a999.
 - Stara kopia na beacon (annual-parrot-76) wygasła 18.11 – nieaktualna.
 - APK Android v1.2 (cache v14) – aplikacje wstrzymane, APK nie ruszany od 17.11.
 
